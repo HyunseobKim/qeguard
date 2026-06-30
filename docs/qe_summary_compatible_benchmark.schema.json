@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qe_summary_compatible_benchmark.schema.json",
+  "title": "QE-Summary-Compatible Benchmark Dataset",
+  "description": "Schema for the polymorph-retrieval benchmark projected into the QE-summary-compatible record format.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/benchmarkRecord"
+  },
+  "$defs": {
+    "numberOrNull": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "integerOrNull": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "stringOrNull": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "fingerprintV1": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "speciesCountMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "coordinationMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "atomicPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        }
+      },
+      "required": [
+        "label",
+        "position"
+      ]
+    },
+    "descriptors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "species_counts": {
+          "$ref": "#/$defs/speciesCountMap"
+        },
+        "reduced_formula": {
+          "type": "string"
+        },
+        "species_count": {
+          "type": "integer"
+        },
+        "atom_count": {
+          "type": "integer"
+        },
+        "cell_lengths_bohr": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "cell_angles_deg": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "cell_volume_bohr3": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "volume_per_atom_bohr3": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "lattice_anisotropy": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "nn_distance_min_bohr": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "nn_distance_median_bohr": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "nn_distance_max_bohr": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "bond_distance_median_bohr": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "bond_distance_max_bohr": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "coordination_proxy_median": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "coordination_proxy_max": {
+          "$ref": "#/$defs/integerOrNull"
+        },
+        "coordination_by_species": {
+          "$ref": "#/$defs/coordinationMap"
+        },
+        "spacegroup_number": {
+          "$ref": "#/$defs/integerOrNull"
+        },
+        "spacegroup_symbol": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "crystal_system": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "primitive_atom_count": {
+          "$ref": "#/$defs/integerOrNull"
+        },
+        "primitive_cell_lengths_bohr": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "primitive_cell_angles_deg": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "primitive_cell_volume_bohr3": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "primitive_volume_per_atom_bohr3": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "canonical_species_counts": {
+          "$ref": "#/$defs/speciesCountMap"
+        },
+        "fingerprint_v1": {
+          "$ref": "#/$defs/fingerprintV1"
+        }
+      },
+      "required": [
+        "species_counts",
+        "reduced_formula",
+        "species_count",
+        "atom_count",
+        "cell_lengths_bohr",
+        "cell_angles_deg",
+        "cell_volume_bohr3",
+        "volume_per_atom_bohr3",
+        "lattice_anisotropy",
+        "nn_distance_min_bohr",
+        "nn_distance_median_bohr",
+        "nn_distance_max_bohr",
+        "bond_distance_median_bohr",
+        "bond_distance_max_bohr",
+        "coordination_proxy_median",
+        "coordination_proxy_max",
+        "coordination_by_species",
+        "spacegroup_number",
+        "spacegroup_symbol",
+        "crystal_system",
+        "primitive_atom_count",
+        "primitive_cell_lengths_bohr",
+        "primitive_cell_angles_deg",
+        "primitive_cell_volume_bohr3",
+        "primitive_volume_per_atom_bohr3",
+        "canonical_species_counts",
+        "fingerprint_v1"
+      ]
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "xc_functional": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "ecutwfc_Ry": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "ecutrho_Ry": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "kgrid": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "smearing": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "degauss_Ry": {
+          "$ref": "#/$defs/numberOrNull"
+        }
+      },
+      "required": [
+        "type",
+        "xc_functional",
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "kgrid",
+        "smearing",
+        "degauss_Ry"
+      ]
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "alat_bohr": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "cell_vectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec3"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "atomic_positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/atomicPosition"
+          }
+        },
+        "descriptors": {
+          "$ref": "#/$defs/descriptors"
+        },
+        "source_formula": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "alat_bohr",
+        "cell_vectors",
+        "atomic_positions",
+        "descriptors",
+        "source_formula"
+      ]
+    },
+    "scfResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "converged": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "iterations": {
+          "$ref": "#/$defs/integerOrNull"
+        },
+        "total_energy_Ry": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "fermi_energy_eV": {
+          "$ref": "#/$defs/numberOrNull"
+        }
+      },
+      "required": [
+        "converged",
+        "iterations",
+        "total_energy_Ry",
+        "fermi_energy_eV"
+      ]
+    },
+    "electronicStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "band_gap_eV": {
+          "$ref": "#/$defs/numberOrNull"
+        },
+        "is_metal": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "gap_type": {
+          "$ref": "#/$defs/stringOrNull"
+        }
+      },
+      "required": [
+        "band_gap_eV",
+        "is_metal",
+        "gap_type"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calculation": {
+          "$ref": "#/$defs/calculation"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "scf_result": {
+          "$ref": "#/$defs/scfResult"
+        },
+        "electronic_structure": {
+          "$ref": "#/$defs/electronicStructure"
+        }
+      },
+      "required": [
+        "calculation",
+        "structure",
+        "scf_result",
+        "electronic_structure"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "entry_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset",
+        "entry_id"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "polymorph_label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "family",
+        "polymorph_label"
+      ]
+    },
+    "benchmarkRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "reduced_formula": {
+          "$ref": "#/$defs/stringOrNull"
+        },
+        "match_group": {
+          "type": "string"
+        },
+        "query": {
+          "type": "boolean"
+        },
+        "label_type": {
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "formula",
+        "reduced_formula",
+        "match_group",
+        "query",
+        "label_type",
+        "metadata",
+        "summary"
+      ]
+    }
+  }
+}

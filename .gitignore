@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local runtime artifacts
+demo_outputs/
+tmp/
+vector_store/
+data/benchmark/
+data/benchmark_data/*.independent.json
+data/artifacts/operational_validation/*.json
+data/artifacts/operational_validation/README.md
+!data/artifacts/operational_validation/tio2_autofill_execution_manifest.json
+docs/qe_structure_retrieval_package.md
+*.log
+*.tmp
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Release-local notes
+CHANGELOG.md
+CITATION.cff
+LICENSE.txt
+RELEASE_CHECKLIST.md
+SOFTWAREX_METADATA.md

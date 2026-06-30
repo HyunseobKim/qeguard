@@ -1,0 +1,172 @@
+policy:
+  implementation: qe_guarded_reuse.policy.autofill
+  source_file: src/qe_guarded_reuse/policy/autofill.py
+  note: >
+    This descriptive registry mirrors the current QE guarded-autofill implementation.
+    It is not a runtime-loaded universal DFT policy.
+
+representation_rules:
+  precondition:
+    same_formula_required: true
+  relation_labels:
+    - same_representation
+    - primitive_conventional_shift
+    - cell_multiplicity_change
+    - unknown_representation_shift
+  signals:
+    - structure.descriptors.atom_count
+    - structure.descriptors.primitive_atom_count
+    - structure.descriptors.spacegroup_number
+    - structure.descriptors.primitive_volume_per_atom_bohr3
+  thresholds:
+    primitive_volume_ratio_unknown_shift_gte: 1.5
+  rules:
+    same_representation:
+      when: >
+        same_formula && atom_count_equal &&
+        !(spacegroup_mismatch && primitive_volume_ratio >= 1.5)
+    primitive_conventional_shift:
+      when: >
+        same_formula && atom_count_different &&
+        primitive_atom_count_equal && atom_count_ratio == 2
+      note: >
+        In the current QE implementation this shortcut is intentionally restricted
+        to ratio == 2. Other integer multiples fall through to cell_multiplicity_change.
+    cell_multiplicity_change:
+      when: >
+        same_formula && atom_count_ratio_integer && atom_count_ratio > 1 &&
+        !primitive_conventional_shift
+      note: >
+        Includes integer-multiple representation changes beyond the special-case
+        primitive_conventional_shift shortcut.
+    unknown_representation_shift:
+      when_any:
+        - same_formula && atom_count_equal && spacegroup_mismatch &&
+          primitive_volume_ratio >= 1.5
+        - same_formula && no_other_relation_matched
+  mask_transfer_classes_on_representation_mismatch:
+    - representation_derived
+    - workflow_sensitive
+
+workflow_context_match:
+  fields:
+    flowcode_id: 0.2
+    scenario_id: 0.18
+    analyser_id: 0.14
+    workflow_kind: 0.08
+  max_score: 0.6
+  mismatch_if_score_below: 0.2
+  requires_context_on_both_sides: true
+  mask_transfer_classes_on_workflow_mismatch:
+    - representation_derived
+    - workflow_sensitive
+  combined_abstain_condition:
+    - workflow_mismatch
+    - representation_changed
+
+quality_guardrails:
+  hard_fail:
+    converged:
+      source: result.converged
+      reject_if: "== false"
+    cutoff_ratio:
+      source: calculation.ecutrho_Ry / calculation.ecutwfc_Ry
+      reject_if: "< 3.0"
+    warning_count:
+      source: warning_count
+      reject_if: ">= 12"
+    reliability:
+      source: quality.reliability
+      reject_if: "== low"
+  tracked_not_hard_fail:
+    scf_iterations:
+      source: result.iterations
+      note: used in quality scoring and reporting, not in the current hard reject gate
+    parser_warnings:
+      source: parser_warnings
+      note: retained for inspection and downstream quality scoring, but not used as a direct hard reject
+
+fields:
+  SYSTEM.input_dft:
+    bundle_key: xc_functional
+    transfer_class: representation_invariant
+    group_names:
+      - system
+    field_names:
+      - input_dft
+      - xc_functional
+      - functional
+      - xc
+    masked_if: []
+    rationale: exchange-correlation choice is treated as representation-invariant in the current QE path
+
+  SYSTEM.ecutwfc:
+    bundle_key: ecutwfc_Ry
+    transfer_class: representation_invariant
+    group_names:
+      - system
+    field_names:
+      - ecutwfc
+    masked_if: []
+    rationale: wavefunction cutoff is treated as representation-invariant in the current QE path
+
+  SYSTEM.ecutrho:
+    bundle_key: ecutrho_Ry
+    transfer_class: representation_invariant
+    group_names:
+      - system
+    field_names:
+      - ecutrho
+    masked_if: []
+    rationale: charge-density cutoff is treated as representation-invariant in the current QE path
+
+  SYSTEM.smearing:
+    bundle_key: smearing
+    transfer_class: workflow_sensitive
+    group_names:
+      - system
+    field_names:
+      - smearing
+    masked_if:
+      - workflow_mismatch
+      - representation_mismatch
+    rationale: smearing settings are workflow-sensitive and conservatively masked under representation mismatch
+
+  SYSTEM.degauss:
+    bundle_key: degauss_Ry
+    transfer_class: workflow_sensitive
+    group_names:
+      - system
+    field_names:
+      - degauss
+    masked_if:
+      - workflow_mismatch
+      - representation_mismatch
+    rationale: smearing width is workflow-sensitive and conservatively masked under representation mismatch
+
+  K_POINTS_automatic.nk1:
+    bundle_key: kgrid
+    transfer_class: representation_derived
+    widget_component: nk1
+    masked_if:
+      - workflow_mismatch
+      - representation_mismatch
+    rationale: k-point mesh density depends on reciprocal-cell scaling and active workflow context
+
+  K_POINTS_automatic.nk2:
+    bundle_key: kgrid
+    transfer_class: representation_derived
+    widget_component: nk2
+    masked_if:
+      - workflow_mismatch
+      - representation_mismatch
+    rationale: k-point mesh density depends on reciprocal-cell scaling and active workflow context
+
+  K_POINTS_automatic.nk3:
+    bundle_key: kgrid
+    transfer_class: representation_derived
+    widget_component: nk3
+    masked_if:
+      - workflow_mismatch
+      - representation_mismatch
+    rationale: k-point mesh density depends on reciprocal-cell scaling and active workflow context

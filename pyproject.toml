@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qe-guarded-reuse"
+version = "0.1.0"
+description = "Python package for guarded reuse of first-principles simulation records."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["quantum-espresso", "dft", "retrieval", "reproducibility", "materials-science"]
+dependencies = [
+  "ase",
+  "chromadb",
+  "httpx",
+  "numpy",
+  "spglib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+qe-build-public-polymorph = "qe_guarded_reuse.cli.build_public_mini_polymorph_dataset:main"
+qe-run-benchmark = "qe_guarded_reuse.cli.qe_knowledge_benchmark:main"
+qe-run-structure-package = "qe_guarded_reuse.cli.run_qe_structure_retrieval_package:main"
+qe-evaluate-tio2-autofill = "qe_guarded_reuse.cli.evaluate_tio2_autofill_matrix:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

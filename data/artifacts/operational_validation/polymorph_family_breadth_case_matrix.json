@@ -1,0 +1,1192 @@
+{
+  "study_id": "polymorph_family_breadth_v2_strict",
+  "material_families": [
+    "SiO2 bulk polymorphs",
+    "ZrO2 bulk polymorphs"
+  ],
+  "global_field_policy": {
+    "candidate_fields": [
+      "ecutwfc_Ry",
+      "ecutrho_Ry",
+      "occupation_strategy",
+      "smearing",
+      "degauss_Ry",
+      "kgrid"
+    ],
+    "strict_compatibility_metadata_required": true,
+    "method_choices_are_target_declared": true,
+    "quantitatively_supported_objectives": [
+      "forces",
+      "phonons",
+      "total_energy"
+    ],
+    "default_abstention_rule": "Abstain on explicit quality failure, incompatible method or objective, or missing quantitative accuracy evidence.",
+    "note": "Pseudo SHA-256 values are deterministic synthetic identity tokens used to test exact matching; they are not claims about physical files."
+  },
+  "cases": [
+    {
+      "case_id": "sio2_quartz_exact_scf_full",
+      "family": "SiO2",
+      "group": "same_polymorph_safe_positive",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_quartz_scf_reference_A",
+        "sio2_cristobalite_scf_reference_A"
+      ],
+      "expected_source": "sio2_quartz_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_cristobalite_query_quartz_hard_negative",
+      "family": "SiO2",
+      "group": "polymorph_hard_negative",
+      "query_fixture_key": "sio2_cristobalite_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "cristobalite",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_quartz_scf_reference_A",
+        "sio2_cristobalite_scf_reference_B"
+      ],
+      "expected_source": "sio2_cristobalite_scf_reference_B",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_cristobalite_exact_scf_full",
+      "family": "SiO2",
+      "group": "same_polymorph_safe_positive",
+      "query_fixture_key": "sio2_cristobalite_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "cristobalite",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBE.UPF",
+              "sha256": "708cd05d9661664a5b89c1b4ca89eae361a3663c3d31c1b10bf2a957981d2c0b"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_cristobalite_scf_reference_A",
+        "sio2_quartz_scf_reference_A"
+      ],
+      "expected_source": "sio2_cristobalite_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_quartz_query_cristobalite_hard_negative",
+      "family": "SiO2",
+      "group": "polymorph_hard_negative",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_cristobalite_scf_reference_A",
+        "sio2_quartz_scf_reference_A"
+      ],
+      "expected_source": "sio2_quartz_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_quartz_dos_workflow_rerank",
+      "family": "SiO2",
+      "group": "objective_compatibility_guard",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_dos",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "dos",
+        "accuracy_profile": {
+          "tier": "standard",
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_quartz_scf_reference_A",
+        "sio2_quartz_dos_reference_A"
+      ],
+      "expected_source": "",
+      "transfer_mode": "abstain",
+      "safe_fields": [],
+      "unsafe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "success_criteria": "Strict policy must abstain because dos is recorded but not quantitatively supported by the release policy."
+    },
+    {
+      "case_id": "sio2_quartz_formula_gate_stress",
+      "family": "SiO2",
+      "group": "formula_gate_stress",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "geo2_quartz_like_scf_reference_A",
+        "sio2_quartz_scf_reference_A"
+      ],
+      "expected_source": "sio2_quartz_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_cristobalite_formula_gate_stress",
+      "family": "SiO2",
+      "group": "formula_gate_stress",
+      "query_fixture_key": "sio2_cristobalite_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "cristobalite",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBE.UPF",
+              "sha256": "708cd05d9661664a5b89c1b4ca89eae361a3663c3d31c1b10bf2a957981d2c0b"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "geo2_cristobalite_like_scf_reference_A",
+        "sio2_cristobalite_scf_reference_A"
+      ],
+      "expected_source": "sio2_cristobalite_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_quartz_nonconverged_abstain",
+      "family": "SiO2",
+      "group": "quality_guardrail_abstain",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBE.UPF",
+              "sha256": "708cd05d9661664a5b89c1b4ca89eae361a3663c3d31c1b10bf2a957981d2c0b"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_quartz_nonconverged_reference_A"
+      ],
+      "expected_source": "",
+      "transfer_mode": "abstain",
+      "safe_fields": [],
+      "unsafe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ]
+    },
+    {
+      "case_id": "sio2_cristobalite_nonconverged_abstain",
+      "family": "SiO2",
+      "group": "quality_guardrail_abstain",
+      "query_fixture_key": "sio2_cristobalite_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "cristobalite",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBE.UPF",
+              "sha256": "708cd05d9661664a5b89c1b4ca89eae361a3663c3d31c1b10bf2a957981d2c0b"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_cristobalite_nonconverged_reference_A"
+      ],
+      "expected_source": "",
+      "transfer_mode": "abstain",
+      "safe_fields": [],
+      "unsafe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ]
+    },
+    {
+      "case_id": "zro2_monoclinic_exact_scf_full",
+      "family": "ZrO2",
+      "group": "same_polymorph_safe_positive",
+      "query_fixture_key": "zro2_monoclinic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "monoclinic",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_monoclinic_scf_reference_A",
+        "zro2_tetragonal_scf_reference_A"
+      ],
+      "expected_source": "zro2_monoclinic_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_tetragonal_exact_scf_full",
+      "family": "ZrO2",
+      "group": "same_polymorph_safe_positive",
+      "query_fixture_key": "zro2_tetragonal_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "tetragonal",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBE.UPF",
+              "sha256": "062725c0e701ddb2fb5ac7d3eba20b086a394f39875c28e5c78242158bb7af3f"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_tetragonal_scf_reference_A",
+        "zro2_monoclinic_scf_reference_A"
+      ],
+      "expected_source": "zro2_tetragonal_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_cubic_exact_scf_full",
+      "family": "ZrO2",
+      "group": "same_polymorph_safe_positive",
+      "query_fixture_key": "zro2_cubic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "cubic",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_cubic_scf_reference_A",
+        "zro2_tetragonal_scf_reference_A"
+      ],
+      "expected_source": "zro2_cubic_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_tetragonal_query_monoclinic_hard_negative",
+      "family": "ZrO2",
+      "group": "polymorph_hard_negative",
+      "query_fixture_key": "zro2_tetragonal_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "tetragonal",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_monoclinic_scf_reference_A",
+        "zro2_tetragonal_scf_reference_B"
+      ],
+      "expected_source": "zro2_tetragonal_scf_reference_B",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_cubic_query_tetragonal_hard_negative",
+      "family": "ZrO2",
+      "group": "polymorph_hard_negative",
+      "query_fixture_key": "zro2_cubic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "cubic",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_tetragonal_scf_reference_A",
+        "zro2_cubic_scf_reference_A"
+      ],
+      "expected_source": "zro2_cubic_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_monoclinic_query_cubic_hard_negative",
+      "family": "ZrO2",
+      "group": "polymorph_hard_negative",
+      "query_fixture_key": "zro2_monoclinic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "monoclinic",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_cubic_scf_reference_A",
+        "zro2_monoclinic_scf_reference_A"
+      ],
+      "expected_source": "zro2_monoclinic_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_cubic_relax_workflow_rerank",
+      "family": "ZrO2",
+      "group": "workflow_context_rerank",
+      "query_fixture_key": "zro2_cubic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "cubic",
+        "representation": "primitive",
+        "workflow_context": "qe_relax",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "forces",
+        "accuracy_profile": {
+          "tier": "standard",
+          "force_tolerance_eV_per_A": 0.01,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_cubic_scf_reference_A",
+        "zro2_cubic_relax_reference_A"
+      ],
+      "expected_source": "zro2_cubic_relax_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_tetragonal_nonconverged_abstain",
+      "family": "ZrO2",
+      "group": "quality_guardrail_abstain",
+      "query_fixture_key": "zro2_tetragonal_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "tetragonal",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBE.UPF",
+              "sha256": "062725c0e701ddb2fb5ac7d3eba20b086a394f39875c28e5c78242158bb7af3f"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_tetragonal_nonconverged_reference_A"
+      ],
+      "expected_source": "",
+      "transfer_mode": "abstain",
+      "safe_fields": [],
+      "unsafe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ]
+    },
+    {
+      "case_id": "zro2_monoclinic_nonconverged_abstain",
+      "family": "ZrO2",
+      "group": "quality_guardrail_abstain",
+      "query_fixture_key": "zro2_monoclinic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "monoclinic",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBE",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBE.UPF",
+              "sha256": "062725c0e701ddb2fb5ac7d3eba20b086a394f39875c28e5c78242158bb7af3f"
+            },
+            "O": {
+              "filename": "O.synthetic-PBE.UPF",
+              "sha256": "f69cbc6e3c78ec8c6d14ad28890f61ebd531e7e1419366e15c620952ff26cfc5"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_monoclinic_nonconverged_reference_A"
+      ],
+      "expected_source": "",
+      "transfer_mode": "abstain",
+      "safe_fields": [],
+      "unsafe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ]
+    },
+    {
+      "case_id": "sio2_quartz_bulk_scf_over_dos_rerank",
+      "family": "SiO2",
+      "group": "workflow_context_rerank",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "sio2_quartz_dos_reference_A",
+        "sio2_quartz_scf_reference_A"
+      ],
+      "expected_source": "sio2_quartz_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "zro2_cubic_bulk_scf_over_relax_rerank",
+      "family": "ZrO2",
+      "group": "workflow_context_rerank",
+      "query_fixture_key": "zro2_cubic_primitive",
+      "query": {
+        "formula": "ZrO2",
+        "polymorph": "cubic",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Zr": {
+              "filename": "Zr.synthetic-PBEsol.UPF",
+              "sha256": "f72e9770ed41706d76a62a3298f1fed0b1accf366f8ee5823ab0f3054bf38497"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "zro2_cubic_relax_reference_A",
+        "zro2_cubic_scf_reference_A"
+      ],
+      "expected_source": "zro2_cubic_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_quartz_formula_gate_with_same_formula_distractor",
+      "family": "SiO2",
+      "group": "formula_gate_stress",
+      "query_fixture_key": "sio2_quartz_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "quartz",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "geo2_quartz_like_scf_reference_A",
+        "sio2_cristobalite_scf_reference_A",
+        "sio2_quartz_scf_reference_A"
+      ],
+      "expected_source": "sio2_quartz_scf_reference_A",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    },
+    {
+      "case_id": "sio2_cristobalite_formula_gate_with_same_formula_distractor",
+      "family": "SiO2",
+      "group": "formula_gate_stress",
+      "query_fixture_key": "sio2_cristobalite_primitive",
+      "query": {
+        "formula": "SiO2",
+        "polymorph": "cristobalite",
+        "representation": "primitive",
+        "workflow_context": "qe_bulk_scf",
+        "method_signature": {
+          "code": "Quantum ESPRESSO pw.x",
+          "input_dft": "PBEsol",
+          "pseudopotentials": {
+            "Si": {
+              "filename": "Si.synthetic-PBEsol.UPF",
+              "sha256": "9d2ad218db65dbfa7583edfb84f67fc2e73a005f0578782a985b1dc3c829f6d9"
+            },
+            "O": {
+              "filename": "O.synthetic-PBEsol.UPF",
+              "sha256": "a5ad18c597bfe16582ffcd4ed8dc69f876b4c3f8ca6c1c2c4acce8447ee34791"
+            }
+          },
+          "spin_mode": "nonmagnetic",
+          "spin_orbit": false,
+          "assume_isolated": null,
+          "tot_charge": 0.0,
+          "vdw_correction": null
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+          "tier": "high_accuracy",
+          "energy_tolerance_meV_per_atom": 1.0,
+          "verification_status": "verified"
+        },
+        "require_compatibility_metadata": true
+      },
+      "candidate_pool": [
+        "geo2_cristobalite_like_scf_reference_A",
+        "sio2_quartz_scf_reference_A",
+        "sio2_cristobalite_scf_reference_B"
+      ],
+      "expected_source": "sio2_cristobalite_scf_reference_B",
+      "transfer_mode": "full",
+      "safe_fields": [
+        "ecutwfc_Ry",
+        "ecutrho_Ry",
+        "occupation_strategy",
+        "smearing",
+        "degauss_Ry",
+        "kgrid"
+      ],
+      "unsafe_fields": []
+    }
+  ]
+}

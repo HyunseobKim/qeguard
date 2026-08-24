@@ -1,0 +1,84 @@
+{
+  "study_id": "qeguard_real_qe_case_studies_v1",
+  "scope": "Small, property-scoped Quantum ESPRESSO case studies for guarded starting-parameter reuse.",
+  "software": {
+    "container_base": "ubuntu:24.04",
+    "qe_version": "7.5",
+    "qe_source_tag": "qe-7.5",
+    "qe_source_sha256": "7e1f7a9a21b63192f5135218bee20a5321b66582e4756536681b76e9c59b3cc8",
+    "xc_functional": "PBE",
+    "spin_mode": "nonmagnetic",
+    "spin_orbit": false
+  },
+  "pseudopotentials": {
+    "family": "SSSP PBE Precision",
+    "version": "1.3.0",
+    "metadata_md5": "1692c5c9ce89e1c7c783f8f0eee0cbfa",
+    "archive_md5": "fde94756886f32ada7bf597547557eb5",
+    "archive_sha256": "d91db6b4b3788501d535a5b84ebabf3859ea3e3ac6ea154c4be3718da50f0c85",
+    "elements": ["Al", "Mg", "Mo", "O", "S", "Si", "Ti"]
+  },
+  "fixed_numerics": {
+    "conv_thr_Ry": 1e-10,
+    "electron_maxstep": 120,
+    "mixing_beta": 0.4
+  },
+  "accuracy_profiles": {
+    "ground_state_energy": {
+      "observable": "total_energy_Ry_per_atom",
+      "tolerance": 0.001,
+      "unit": "eV/atom",
+      "note": "Numerical precision relative to a separately converged reference; not experimental accuracy."
+    },
+    "ionic_force": {
+      "observable": "max_force_component_eV_per_A",
+      "tolerance": 0.01,
+      "unit": "eV/angstrom"
+    },
+    "zone_center_phonon": {
+      "observable": "phonon_frequency",
+      "absolute_tolerance": 2.0,
+      "relative_tolerance": 0.02,
+      "unit": "cm^-1"
+    }
+  },
+  "materials": {
+    "si": {
+      "label": "Si in the diamond structure",
+      "primary_use_case": "safe same-objective reuse and conventional-to-primitive k-grid guarding",
+      "scientific_objectives": ["ground_state_energy", "zone_center_phonon"],
+      "trap": "A conventional-cell k-grid copied to a smaller primitive cell undersamples reciprocal space; an SCF-energy record is not phonon validation evidence."
+    },
+    "al": {
+      "label": "face-centered-cubic Al",
+      "primary_use_case": "metallic occupation and workflow-context guarding",
+      "scientific_objectives": ["ground_state_energy"],
+      "trap": "NSCF/DOS tetrahedron settings and a dense DOS mesh are not copied into a smearing-based SCF target."
+    },
+    "mgo": {
+      "label": "rocksalt MgO",
+      "primary_use_case": "numerical SCF convergence versus force-specific precision",
+      "scientific_objectives": ["ground_state_energy", "ionic_force"],
+      "trap": "An SCF-complete low-cutoff record without force-validation evidence is ineligible for a displaced-ion force target."
+    },
+    "mos2": {
+      "label": "monolayer 2H-MoS2",
+      "primary_use_case": "small 2D primitive/supercell representation change",
+      "scientific_objectives": ["ground_state_energy"],
+      "trap": "A 2x2-supercell in-plane mesh copied to the primitive monolayer undersamples the Brillouin zone; the out-of-plane mesh remains one."
+    },
+    "tio2": {
+      "label": "anatase TiO2",
+      "primary_use_case": "strict method/objective/accuracy validation connected to actual energy, force, and representation scans",
+      "scientific_objectives": ["ground_state_energy", "ionic_force"],
+      "trap": "Energy and force eligibility must be established independently: the 37.5/300 Ry setting satisfies the tested force-component criterion but not the energy criterion, and a primitive-cell integer mesh should not be copied unchanged to the conventional cell."
+    }
+  },
+  "comparison_arms": [
+    "cold_start_ladder",
+    "sssp_template",
+    "naive_top1_copy",
+    "qeguard_full_policy"
+  ],
+  "excluded_evidence": ["tio2_api_backed_subset"]
+}

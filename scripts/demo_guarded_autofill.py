@@ -75,6 +75,22 @@ def _candidate_record() -> Dict[str, Any]:
                 "primitive_volume_per_atom_bohr3": 216.3,
             },
         },
+        "method_signature": {
+            "code": "Quantum ESPRESSO pw.x",
+            "input_dft": "PBE",
+            "spin_mode": "nonmagnetic",
+            "spin_orbit": False,
+            "pseudopotentials": {
+                "Ti": {"filename": "Ti.upf", "sha256": "a" * 64},
+                "O": {"filename": "O.upf", "sha256": "b" * 64},
+            },
+        },
+        "scientific_objective": "total_energy",
+        "accuracy_profile": {
+            "tier": "standard",
+            "energy_tolerance_meV_per_atom": 1.0,
+            "verification_status": "verified",
+        },
         "workflow_context": {
             "flowcode_id": "scenario:qe_bulk_scf",
             "scenario_id": "qe_bulk_scf",
@@ -113,6 +129,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     structure_payload = _query_structure_payload()
     candidate_record = _candidate_record()
     requested_workflow = dict(candidate_record["workflow_context"])
+    requested_method = dict(candidate_record["method_signature"])
+    requested_objective = candidate_record["scientific_objective"]
+    requested_accuracy = dict(candidate_record["accuracy_profile"])
     flow_data = _sample_flow_data()
 
     relation = classify_autofill_candidate_relation(
@@ -120,13 +139,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         candidate_record=candidate_record,
         requested_workflow_context=requested_workflow,
     )
-    quality = evaluate_autofill_candidate_quality(candidate_record)
+    quality = evaluate_autofill_candidate_quality(
+        candidate_record,
+        requested_method_signature=requested_method,
+        requested_scientific_objective=requested_objective,
+        requested_accuracy_profile=requested_accuracy,
+        require_compatibility_metadata=True,
+    )
     bundle = build_parameter_bundle(candidate_record)
     plan = build_flow_autofill_plan(flow_data, bundle)
     mask_reasons = infer_autofill_mask_reasons(
         structure_payload=structure_payload,
         candidate_record=candidate_record,
         requested_workflow_context=requested_workflow,
+        requested_method_signature=requested_method,
+        requested_scientific_objective=requested_objective,
+        requested_accuracy_profile=requested_accuracy,
+        require_compatibility_metadata=True,
     )
     masked_plan = apply_autofill_masking(
         flow_data,

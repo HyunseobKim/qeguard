@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import gc
 import json
 import os
@@ -33,6 +34,7 @@ EVALUABLE_FIELDS = {
     "ecutrho_Ry",
     "smearing",
     "degauss_Ry",
+    "occupation_strategy",
     "kgrid",
 }
 FINGERPRINTS = {
@@ -79,6 +81,7 @@ def _base_flow_data() -> Dict[str, Any]:
                                 "ecutrho": {"value": "", "type": "number"},
                                 "smearing": {"value": "", "type": "string"},
                                 "degauss": {"value": "", "type": "number"},
+                                "occupations": {"value": "", "type": "string"},
                             },
                             "K_POINTS_automatic": {
                                 "nk1": {"value": "", "type": "number"},
@@ -125,6 +128,12 @@ def _workflow_context_payload(name: str) -> Dict[str, Any]:
             "analyser_id": "qe.pw.bands",
             "workflow_kind": "scenario",
         },
+        "qe_phonon": {
+            "flowcode_id": "scenario:qe_phonon",
+            "scenario_id": "qe_phonon",
+            "analyser_id": "qe.ph.phonon",
+            "workflow_kind": "scenario",
+        },
     }
     return dict(mapping.get(name, {}))
 
@@ -135,7 +144,12 @@ def _bump_vector(base: List[float], delta: float) -> List[float]:
 
 def _structure_from_fixture(fixture: Dict[str, Any], *, variant_tag: str = "") -> Dict[str, Any]:
     fingerprint_key = str(fixture.get("fingerprint_family") or "").strip()
-    base_vector = list(FINGERPRINTS.get(fingerprint_key) or [0.2, 0.2, 0.2, 0.2, 0.2, 0.2])
+    supplied_fingerprint = fixture.get("fingerprint_v1")
+    base_vector = (
+        [float(value) for value in supplied_fingerprint]
+        if isinstance(supplied_fingerprint, list) and supplied_fingerprint
+        else list(FINGERPRINTS.get(fingerprint_key) or [0.2, 0.2, 0.2, 0.2, 0.2, 0.2])
+    )
     delta_map = {
         "A": 0.0,
         "B": 0.015,
@@ -156,8 +170,14 @@ def _structure_from_fixture(fixture: Dict[str, Any], *, variant_tag: str = "") -
         volume_per_atom += 0.8
     atom_count = int(fixture.get("atom_count_hint") or 3)
     formula_units = max(atom_count // 3, 1)
+    supplied_species_counts = fixture.get("species_counts")
+    species_counts = (
+        {str(key): int(value) for key, value in supplied_species_counts.items()}
+        if isinstance(supplied_species_counts, dict) and supplied_species_counts
+        else {"Ti": formula_units, "O": formula_units * 2}
+    )
     descriptors = {
-        "species_counts": {"Ti": formula_units, "O": formula_units * 2},
+        "species_counts": species_counts,
         "reduced_formula": str(fixture.get("reduced_formula") or "TiO2"),
         "volume_per_atom_bohr3": round(volume_per_atom, 6),
         "primitive_volume_per_atom_bohr3": round(volume_per_atom, 6),
@@ -241,9 +261,12 @@ def _candidate_fixture_for_polymorph(polymorph: str) -> Dict[str, Any]:
 
 
 def _synthetic_summary(candidate_id: str, candidate: Dict[str, Any]) -> Dict[str, Any]:
-    polymorph = str(candidate.get("polymorph") or "").strip().lower()
+    structure_fixture = candidate.get("structure_fixture")
+    if not isinstance(structure_fixture, dict):
+        polymorph = str(candidate.get("polymorph") or "").strip().lower()
+        structure_fixture = _candidate_fixture_for_polymorph(polymorph)
     structure = _structure_from_fixture(
-        _candidate_fixture_for_polymorph(polymorph),
+        structure_fixture,
         variant_tag=_variant_tag_from_candidate_id(candidate_id),
     )
     bundle = candidate.get("parameter_bundle") if isinstance(candidate.get("parameter_bundle"), dict) else {}
@@ -258,6 +281,7 @@ def _synthetic_summary(candidate_id: str, candidate: Dict[str, Any]) -> Dict[str
             "ecutrho_Ry": bundle.get("ecutrho_Ry"),
             "smearing": bundle.get("smearing"),
             "degauss_Ry": bundle.get("degauss_Ry"),
+            "occupation_strategy": bundle.get("occupation_strategy"),
             "kgrid": kgrid,
         },
         "scf_result": {
@@ -332,12 +356,45 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
             structure=query_structure,
             limit=max(3, len(case.get("candidate_pool") or [])),
             candidate_limit=max(20, len(case.get("candidate_pool") or []) * 5),
-            converged_only=True,
+            # Retrieve failures as well so the policy's quality guardrail is
+            # exercised and measured instead of being hidden by SQL filtering.
+            converged_only=False,
         )
         ranked: List[Dict[str, Any]] = []
         rejection_reasons: List[str] = []
-        blocked_same_formula_similarity = -1.0
+        precedent_by_source = {
+            f"{case['case_id']}-run-{index}:{index}": (
+                (case.get("candidate_precedents") or {}).get(candidate_id) or {}
+            )
+            for index, candidate_id in enumerate(case.get("candidate_pool") or [], start=1)
+        }
         for candidate in similar_candidates:
+            source_key = f"{candidate.get('run_id')}:{candidate.get('node_id')}"
+            source_fixture = precedent_by_source.get(source_key) or {}
+            source_bundle = (
+                source_fixture.get("parameter_bundle")
+                if isinstance(source_fixture.get("parameter_bundle"), dict)
+                else {}
+            )
+            calculation = (
+                candidate.get("calculation")
+                if isinstance(candidate.get("calculation"), dict)
+                else {}
+            )
+            calculation["occupation_strategy"] = source_bundle.get("occupation_strategy")
+            candidate["calculation"] = calculation
+            for metadata_key in (
+                "method_signature",
+                "scientific_objective",
+                "accuracy_profile",
+            ):
+                if metadata_key in source_fixture:
+                    candidate[metadata_key] = source_fixture.get(metadata_key)
+            query = case.get("query") if isinstance(case.get("query"), dict) else {}
+            requested_method_signature = query.get("method_signature")
+            requested_scientific_objective = query.get("scientific_objective")
+            requested_accuracy_profile = query.get("accuracy_profile")
+            require_compatibility_metadata = bool(query.get("require_compatibility_metadata"))
             candidate_relation = _classify_autofill_candidate_relation(
                 structure_payload=query_structure,
                 candidate_record=candidate,
@@ -350,13 +407,14 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
                 rejection_reasons.append("spacegroup_mismatch")
                 continue
             bundle = _build_parameter_bundle(candidate)
-            quality_guardrail = _evaluate_autofill_candidate_quality(candidate)
+            quality_guardrail = _evaluate_autofill_candidate_quality(
+                candidate,
+                requested_method_signature=requested_method_signature,
+                requested_scientific_objective=requested_scientific_objective,
+                requested_accuracy_profile=requested_accuracy_profile,
+                require_compatibility_metadata=require_compatibility_metadata,
+            )
             if str(quality_guardrail.get("status") or "").strip().lower() != "pass":
-                if bool(candidate_relation.get("same_formula")):
-                    blocked_same_formula_similarity = max(
-                        blocked_same_formula_similarity,
-                        float(candidate.get("similarity_score") or 0.0),
-                    )
                 rejection_reasons.extend(
                     [str(item) for item in (quality_guardrail.get("reasons") or []) if str(item).strip()]
                 )
@@ -365,26 +423,18 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
                 bool(candidate_relation.get("workflow_mismatch"))
                 and bool(candidate_relation.get("representation_changed"))
             ):
-                if bool(candidate_relation.get("same_formula")):
-                    blocked_same_formula_similarity = max(
-                        blocked_same_formula_similarity,
-                        float(candidate.get("similarity_score") or 0.0),
-                    )
                 rejection_reasons.append("workflow_and_representation_mismatch")
                 continue
             candidate_similarity = float(candidate.get("similarity_score") or 0.0)
-            if (
-                bool(candidate_relation.get("same_formula"))
-                and blocked_same_formula_similarity >= 0.0
-                and candidate_similarity + 0.1 < blocked_same_formula_similarity
-            ):
-                rejection_reasons.append("guardrailed_better_same_formula_candidate")
-                continue
             raw_plan = _build_flow_autofill_plan(flow_data, bundle)
             masked_bundle_reasons = _infer_autofill_mask_reasons(
                 structure_payload=query_structure,
                 candidate_record=candidate,
                 requested_workflow_context=requested_workflow_context,
+                requested_method_signature=requested_method_signature,
+                requested_scientific_objective=requested_scientific_objective,
+                requested_accuracy_profile=requested_accuracy_profile,
+                require_compatibility_metadata=require_compatibility_metadata,
             )
             plan = _apply_autofill_masking(
                 flow_data,
@@ -392,11 +442,6 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
                 masked_bundle_reasons=masked_bundle_reasons,
             )
             if not (plan.get("widget_updates") or []):
-                if bool(candidate_relation.get("same_formula")):
-                    blocked_same_formula_similarity = max(
-                        blocked_same_formula_similarity,
-                        candidate_similarity,
-                    )
                 rejection_reasons.append("no_safe_transferable_fields")
                 continue
             ranked.append(
@@ -436,6 +481,7 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
         )
         return {
             "case_id": case.get("case_id"),
+            "family": case.get("family"),
             "group": case.get("group"),
             "expected_source": expected_source,
             "actual_source": "",
@@ -497,6 +543,7 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
 
     return {
         "case_id": case.get("case_id"),
+        "family": case.get("family"),
         "group": case.get("group"),
         "expected_source": expected_source,
         "actual_source": actual_source_candidate_id,
@@ -508,6 +555,8 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
         "workflow_match_score": round(workflow_match_score, 6),
         "similarity_score": round(similarity_score, 6),
         "safe_fields_evaluable": safe_fields,
+        "safe_fields_transferred": sorted(set(safe_fields) & set(actual_bundle_keys)),
+        "safe_fields_missed": sorted(set(safe_fields) - set(actual_bundle_keys)),
         "safe_fields_satisfied": safe_fields_satisfied,
         "unsafe_fields_evaluable": unsafe_fields,
         "unsafe_fields_transferred": unsafe_fields_transferred,
@@ -517,7 +566,56 @@ def _evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def _summarize(results: List[Dict[str, Any]]) -> Dict[str, Any]:
+def _summarize(results: List[Dict[str, Any]], *, notes: Optional[str] = None) -> Dict[str, Any]:
+    def field_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+        eligible_fields = sum(len(row.get("safe_fields_evaluable") or []) for row in rows)
+        transferred_eligible_fields = sum(len(row.get("safe_fields_transferred") or []) for row in rows)
+        unsafe_opportunities = sum(len(row.get("unsafe_fields_evaluable") or []) for row in rows)
+        unsafe_fields_transferred = sum(len(row.get("unsafe_fields_transferred") or []) for row in rows)
+        unsafe_cases = [row for row in rows if row.get("unsafe_fields_evaluable")]
+        predicted_abstentions = [
+            row for row in rows if str(row.get("selection_reason") or "") == "quality_guardrail_abstain"
+        ]
+        required_abstentions = [
+            row for row in rows if str(row.get("expected_transfer_mode") or "") == "abstain"
+        ]
+        return {
+            "eligible_field_transfer_recall": round(
+                transferred_eligible_fields / eligible_fields, 6
+            ) if eligible_fields else 0.0,
+            "unnecessary_exclusion_rate": round(
+                (eligible_fields - transferred_eligible_fields) / eligible_fields, 6
+            ) if eligible_fields else 0.0,
+            "unsafe_field_transfer_rate": round(
+                unsafe_fields_transferred / unsafe_opportunities, 6
+            ) if unsafe_opportunities else 0.0,
+            "unsafe_case_approval_rate": round(
+                sum(1 for row in unsafe_cases if row.get("unsafe_transfer_detected"))
+                / len(unsafe_cases),
+                6,
+            ) if unsafe_cases else 0.0,
+            "abstention_precision": round(
+                sum(
+                    1
+                    for row in predicted_abstentions
+                    if str(row.get("expected_transfer_mode") or "") == "abstain"
+                )
+                / len(predicted_abstentions),
+                6,
+            ) if predicted_abstentions else 0.0,
+            "abstention_recall": round(
+                sum(
+                    1
+                    for row in required_abstentions
+                    if str(row.get("selection_reason") or "") == "quality_guardrail_abstain"
+                )
+                / len(required_abstentions),
+                6,
+            ) if required_abstentions else 0.0,
+            "eligible_fields": eligible_fields,
+            "unsafe_field_opportunities": unsafe_opportunities,
+        }
+
     groups = sorted({str(item.get("group") or "") for item in results if str(item.get("group") or "")})
     group_summary: Dict[str, Any] = {}
     abstain_cases = [item for item in results if str(item.get("expected_transfer_mode") or "") == "abstain"]
@@ -539,8 +637,9 @@ def _summarize(results: List[Dict[str, Any]]) -> Dict[str, Any]:
             "mean_applicability_score": round(
                 sum(float(row.get("applicability_score") or 0.0) for row in rows) / len(rows), 6
             ),
+            **field_metrics(rows),
         }
-    return {
+    summary = {
         "cases": len(results),
         "groups": group_summary,
         "overall": {
@@ -553,31 +652,66 @@ def _summarize(results: List[Dict[str, Any]]) -> Dict[str, Any]:
             "unsafe_transfer_rate": round(
                 sum(1 for row in results if row.get("unsafe_transfer_detected")) / len(results), 6
             ) if results else 0.0,
-            "abstention_precision": round(
-                sum(
-                    1
-                    for row in abstain_cases
-                    if row.get("source_correct") and row.get("transfer_mode_correct")
-                )
-                / len(abstain_cases),
-                6,
-            ) if abstain_cases else 0.0,
             "median_applicability_score": round(
                 float(statistics.median(float(row.get("applicability_score") or 0.0) for row in results)),
                 6,
             ) if results else 0.0,
+            **field_metrics(results),
         },
-        "notes": "This synthetic evaluation replays the autofill ranking logic directly against seeded TiO2 fixture precedents. It tests current platform behavior, not the ideal policy encoded in the case matrix.",
+        "metric_definitions": {
+            "unsafe_field_transfer_rate": "Transferred ineligible fields divided by all predefined ineligible-field opportunities.",
+            "unsafe_case_approval_rate": "Cases with at least one ineligible field transferred divided by cases containing an ineligible-field opportunity.",
+            "eligible_field_transfer_recall": "Transferred eligible fields divided by all predefined eligible fields.",
+            "unnecessary_exclusion_rate": "Eligible fields withheld divided by all predefined eligible fields.",
+            "abstention_precision": "Required abstentions divided by all policy-predicted abstentions.",
+            "abstention_recall": "Correct policy abstentions divided by all cases requiring abstention.",
+        },
+        "notes": notes or "This synthetic evaluation replays the release policy against seeded TiO2 fixtures. The real-QE Si, Al, MgO, MoS2, and anatase TiO2 case studies separately test numerical consequences and runtime.",
     }
+    families = sorted(
+        {str(item.get("family") or "") for item in results if str(item.get("family") or "")}
+    )
+    if families:
+        summary["families"] = {
+            family: {
+                "cases": len(rows),
+                "top1_correct_source_rate": round(
+                    sum(1 for row in rows if row.get("source_correct")) / len(rows), 6
+                ),
+                "correct_transfer_rate": round(
+                    sum(1 for row in rows if row.get("transfer_mode_correct")) / len(rows), 6
+                ),
+                "unsafe_transfer_rate": round(
+                    sum(1 for row in rows if row.get("unsafe_transfer_detected")) / len(rows), 6
+                ),
+                **field_metrics(rows),
+            }
+            for family in families
+            for rows in [[row for row in results if str(row.get("family") or "") == family]]
+        }
+    return summary
 
 
-def main() -> int:
-    manifest = _load_json(MANIFEST_JSON)
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Replay a guarded-autofill execution manifest with the release policy."
+    )
+    parser.add_argument("--manifest", type=Path, default=MANIFEST_JSON)
+    parser.add_argument("--results", type=Path, default=RESULTS_JSON)
+    parser.add_argument("--summary", type=Path, default=SUMMARY_JSON)
+    args = parser.parse_args(argv)
+
+    manifest = _load_json(args.manifest)
     results = [_evaluate_case(case) for case in (manifest.get("cases") or [])]
-    summary = _summarize(results)
-    _write_json(RESULTS_JSON, results)
-    _write_json(SUMMARY_JSON, summary)
-    print(f"wrote TiO2 autofill evaluation for {len(results)} cases")
+    summary = _summarize(results, notes=manifest.get("evaluation_note"))
+    args.results.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    _write_json(args.results, results)
+    _write_json(args.summary, summary)
+    print(
+        f"wrote guarded-autofill evaluation for {len(results)} cases "
+        f"from {manifest.get('study_id') or args.manifest.name}"
+    )
     return 0
 
 

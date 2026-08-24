@@ -21,6 +21,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest"]
 
+[project.urls]
+Homepage = "https://github.com/HyunseobKim/qeguard"
+Repository = "https://github.com/HyunseobKim/qeguard"
+Issues = "https://github.com/HyunseobKim/qeguard/issues"
+
 [project.scripts]
 qe-build-public-polymorph = "qe_guarded_reuse.cli.build_public_mini_polymorph_dataset:main"
 qe-run-benchmark = "qe_guarded_reuse.cli.qe_knowledge_benchmark:main"

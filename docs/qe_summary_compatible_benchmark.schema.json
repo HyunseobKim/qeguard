@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "qe_summary_compatible_benchmark.schema.json",
   "title": "QE-Summary-Compatible Benchmark Dataset",
-  "description": "Schema for the polymorph-retrieval benchmark projected into the QE-summary-compatible record format.",
+  "description": "Schema for the released polymorph-retrieval benchmark projected into the QE-summary-compatible record format used in the paper.",
   "type": "array",
   "items": {
     "$ref": "#/$defs/benchmarkRecord"

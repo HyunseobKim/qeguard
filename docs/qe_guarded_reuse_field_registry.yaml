@@ -1,9 +1,11 @@
 policy:
-  implementation: qe_guarded_reuse.policy.autofill
+  implementation: release_policy_kernel
   source_file: src/qe_guarded_reuse/policy/autofill.py
   note: >
-    This descriptive registry mirrors the current QE guarded-autofill implementation.
-    It is not a runtime-loaded universal DFT policy.
+    This registry mirrors the released QE guarded-autofill kernel. Strict
+    compatibility metadata is opt-in for legacy records and required in the
+    numerical Quantum ESPRESSO case-study evaluation. The policy proposes starting values; it does
+    not certify property-specific convergence.
 
 representation_rules:
   precondition:
@@ -17,46 +19,55 @@ representation_rules:
     - structure.descriptors.atom_count
     - structure.descriptors.primitive_atom_count
     - structure.descriptors.spacegroup_number
-    - structure.descriptors.primitive_volume_per_atom_bohr3
-  thresholds:
-    primitive_volume_ratio_unknown_shift_gte: 1.5
   rules:
     same_representation:
       when: >
-        same_formula && atom_count_equal &&
-        !(spacegroup_mismatch && primitive_volume_ratio >= 1.5)
+        same_formula && atom_count_equal && complete_spacegroup_metadata && same_spacegroup
     primitive_conventional_shift:
       when: >
         same_formula && atom_count_different &&
-        primitive_atom_count_equal && atom_count_ratio == 2
+        primitive_atom_count_equal && integer_atom_count_ratio > 1
       note: >
-        In the current QE implementation this shortcut is intentionally restricted
-        to ratio == 2. Other integer multiples fall through to cell_multiplicity_change.
+        The relation is based on reduced composition, primitive atom count, and
+        an integer cell multiplicity; it contains no material-specific cell-size rule.
     cell_multiplicity_change:
       when: >
         same_formula && atom_count_ratio_integer && atom_count_ratio > 1 &&
         !primitive_conventional_shift
       note: >
-        Includes integer-multiple representation changes beyond the special-case
-        primitive_conventional_shift shortcut.
+        Includes integer-multiple representation changes when matching primitive
+        atom-count metadata is unavailable.
     unknown_representation_shift:
       when_any:
-        - same_formula && atom_count_equal && spacegroup_mismatch &&
-          primitive_volume_ratio >= 1.5
+        - same_formula && atom_count_equal && explicit_spacegroup_mismatch
+        - same_formula && atom_count_equal && incomplete_spacegroup_metadata
         - same_formula && no_other_relation_matched
-  mask_transfer_classes_on_representation_mismatch:
+  mask_transfer_classes_on_known_representation_change:
+    - representation_derived
+  mask_transfer_classes_on_unknown_representation_change:
     - representation_derived
     - workflow_sensitive
+  note: >
+    Exact primitive/conventional and integer-supercell relations do not by
+    themselves invalidate occupation settings when workflow, method, objective,
+    and accuracy metadata match. Unknown structural relations remain conservative.
+  kgrid_fallback:
+    implementation: derive_kgrid_from_reciprocal_spacing
+    behavior: nearest_integer_per_axis_preserving_source_reciprocal_spacing
+    nonperiodic_axes: 1
+    status: derived_initial_value_requires_convergence_check
 
 workflow_context_match:
   fields:
-    flowcode_id: 0.2
-    scenario_id: 0.18
-    analyser_id: 0.14
-    workflow_kind: 0.08
-  max_score: 0.6
-  mismatch_if_score_below: 0.2
+    - flowcode_id
+    - scenario_id
+    - analyser_id
+    - workflow_kind
+  score: exact_matches_divided_by_shared_declared_fields
+  mismatch_if: no_shared_match_among_flowcode_scenario_or_analyser_identifiers
+  insufficient_if: target_context_declared_but_candidate_has_no_comparable_identifier
   requires_context_on_both_sides: true
+  strict_insufficient_behavior: mask_representation_derived_and_workflow_sensitive_fields
   mask_transfer_classes_on_workflow_mismatch:
     - representation_derived
     - workflow_sensitive
@@ -69,16 +80,21 @@ quality_guardrails:
     converged:
       source: result.converged
       reject_if: "== false"
+    fatal_parser_warning:
+      source: fatal_warnings
+      reject_if: nonempty
+  tracked_not_hard_fail:
     cutoff_ratio:
       source: calculation.ecutrho_Ry / calculation.ecutwfc_Ry
-      reject_if: "< 3.0"
+      behavior: report_value_only
+      note: no universal pass/fail boundary; the appropriate ratio depends on pseudopotential type and property-specific verification
     warning_count:
       source: warning_count
-      reject_if: ">= 12"
+      behavior: report_value_only
+      note: no universal count boundary; only explicitly typed fatal warnings are hard failures
     reliability:
       source: quality.reliability
-      reject_if: "== low"
-  tracked_not_hard_fail:
+      note: legacy property-specific reliability labels are not used as universal reuse gates
     scf_iterations:
       source: result.iterations
       note: used in quality scoring and reporting, not in the current hard reject gate
@@ -86,10 +102,58 @@ quality_guardrails:
       source: parser_warnings
       note: retained for inspection and downstream quality scoring, but not used as a direct hard reject
 
+compatibility_gates:
+  strict_mode_parameter: require_compatibility_metadata
+  missing_metadata_behavior: abstain_or_mask
+  method_signature:
+    fields:
+      - code
+      - input_dft
+      - pseudopotentials.sha256_by_species
+      - spin_mode
+      - spin_orbit
+      - assume_isolated
+      - tot_charge
+      - vdw_correction
+      - hubbard_parameters
+      - hybrid_parameters
+    behavior: exact_match_for_target_declared_fields
+    note: pseudopotential SHA-256 is preferred; filename is a fallback only when the target has no hash
+  scientific_objective:
+    quantitatively_supported:
+      - total_energy
+      - forces
+      - phonons
+    recordable_but_default_incompatible:
+      - dos
+      - band_structure
+      - dielectric_response
+      - magnetic_properties
+      - electron_phonon_coupling
+      - scf
+      - relax
+    mismatch_behavior: mask_all_numerical_and_workflow_sensitive_fields
+  accuracy_profile:
+    tier_order:
+      - screening
+      - standard
+      - high_accuracy
+    optional_tolerances:
+      - energy_tolerance_meV_per_atom
+      - force_tolerance_eV_per_A
+      - phonon_tolerance_cm-1
+    objective_tolerance_mapping:
+      total_energy: energy_tolerance_meV_per_atom
+      forces: force_tolerance_eV_per_A
+      phonons: phonon_tolerance_cm-1
+    rule: source_tier_and_matching_verified_objective_tolerance_must_be_at_least_as_strict_as_target
+    numeric_validation: finite_and_nonnegative
+    mismatch_behavior: mask_all_numerical_and_workflow_sensitive_fields
+
 fields:
   SYSTEM.input_dft:
     bundle_key: xc_functional
-    transfer_class: representation_invariant
+    transfer_class: method_declared
     group_names:
       - system
     field_names:
@@ -97,8 +161,10 @@ fields:
       - xc_functional
       - functional
       - xc
-    masked_if: []
-    rationale: exchange-correlation choice is treated as representation-invariant in the current QE path
+    masked_if:
+      - strict_target_method_declared
+      - method_signature_mismatch
+    rationale: the target declares XC; a precedent may validate an exact match but does not author this choice
 
   SYSTEM.ecutwfc:
     bundle_key: ecutwfc_Ry
@@ -107,8 +173,11 @@ fields:
       - system
     field_names:
       - ecutwfc
-    masked_if: []
-    rationale: wavefunction cutoff is treated as representation-invariant in the current QE path
+    masked_if:
+      - method_signature_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
+    rationale: cutoff reuse requires the same method signature and property-specific convergence evidence
 
   SYSTEM.ecutrho:
     bundle_key: ecutrho_Ry
@@ -117,8 +186,11 @@ fields:
       - system
     field_names:
       - ecutrho
-    masked_if: []
-    rationale: charge-density cutoff is treated as representation-invariant in the current QE path
+    masked_if:
+      - method_signature_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
+    rationale: cutoff reuse requires the same method signature and property-specific convergence evidence
 
   SYSTEM.smearing:
     bundle_key: smearing
@@ -130,6 +202,8 @@ fields:
     masked_if:
       - workflow_mismatch
       - representation_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
     rationale: smearing settings are workflow-sensitive and conservatively masked under representation mismatch
 
   SYSTEM.degauss:
@@ -142,7 +216,24 @@ fields:
     masked_if:
       - workflow_mismatch
       - representation_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
     rationale: smearing width is workflow-sensitive and conservatively masked under representation mismatch
+
+  SYSTEM.occupations:
+    bundle_key: occupation_strategy
+    transfer_class: workflow_sensitive
+    group_names:
+      - system
+    field_names:
+      - occupations
+      - occupation_strategy
+    masked_if:
+      - workflow_mismatch
+      - representation_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
+    rationale: fixed, smearing, and tetrahedron occupations are tied to the electronic workflow and objective
 
   K_POINTS_automatic.nk1:
     bundle_key: kgrid
@@ -151,6 +242,8 @@ fields:
     masked_if:
       - workflow_mismatch
       - representation_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
     rationale: k-point mesh density depends on reciprocal-cell scaling and active workflow context
 
   K_POINTS_automatic.nk2:
@@ -160,6 +253,8 @@ fields:
     masked_if:
       - workflow_mismatch
       - representation_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
     rationale: k-point mesh density depends on reciprocal-cell scaling and active workflow context
 
   K_POINTS_automatic.nk3:
@@ -169,4 +264,6 @@ fields:
     masked_if:
       - workflow_mismatch
       - representation_mismatch
+      - scientific_objective_mismatch
+      - accuracy_profile_insufficient
     rationale: k-point mesh density depends on reciprocal-cell scaling and active workflow context

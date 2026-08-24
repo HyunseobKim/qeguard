@@ -1,0 +1,23 @@
+services:
+  qe:
+    build:
+      context: .
+    working_dir: /workspace/experiments/qe_case_studies
+    volumes:
+      - ../..:/workspace
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      QE_MPI_PROCS: "2"
+      QE_VERSION: "7.5"
+      QE_CASE_STUDY_ROOT: /workspace/experiments/qe_case_studies
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    working_dir: /workspace
+    volumes:
+      - ../..:/workspace
+    environment:
+      PYTHONPATH: /workspace/src

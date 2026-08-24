@@ -27,8 +27,13 @@ vector_store/
 data/benchmark/
 data/benchmark_data/*.independent.json
 data/artifacts/operational_validation/*.json
-data/artifacts/operational_validation/README.md
+!data/artifacts/operational_validation/tio2_autofill_case_matrix.json
+!data/artifacts/operational_validation/tio2_autofill_fixture_library.json
 !data/artifacts/operational_validation/tio2_autofill_execution_manifest.json
+!data/artifacts/operational_validation/polymorph_family_breadth_case_matrix.json
+!data/artifacts/operational_validation/polymorph_family_breadth_fixture_library.json
+data/artifacts/qe_case_studies/*
+!data/artifacts/qe_case_studies/README.md
 docs/qe_structure_retrieval_package.md
 *.log
 *.tmp

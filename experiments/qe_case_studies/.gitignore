@@ -1,0 +1,7 @@
+_downloads/
+pseudos/
+work/
+results/*.json
+results/*.csv
+!results/.gitkeep
+dynmat.*

@@ -1,0 +1,1145 @@
+{
+  "material_family": "TiO2 bulk polymorphs",
+  "query_fixtures": {
+    "anatase_primitive": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "representation": "primitive",
+      "spacegroup_number": 141,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 6,
+      "volume_per_atom_bohr3": 216.4,
+      "lattice_anisotropy": 1.36,
+      "nn_distance_median_bohr": 3.68,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "anatase_base"
+    },
+    "anatase_perturbed_1pct": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "representation": "primitive_lattice_perturbed_1pct",
+      "spacegroup_number": 141,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 6,
+      "volume_per_atom_bohr3": 218.1,
+      "lattice_anisotropy": 1.35,
+      "nn_distance_median_bohr": 3.7,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "anatase_base"
+    },
+    "anatase_conventional": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "representation": "conventional_cell",
+      "spacegroup_number": 141,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 12,
+      "volume_per_atom_bohr3": 216.4,
+      "lattice_anisotropy": 1.36,
+      "nn_distance_median_bohr": 3.68,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "anatase_base"
+    },
+    "anatase_supercell_2x2x1": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "representation": "2x2x1_supercell",
+      "spacegroup_number": 141,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 24,
+      "volume_per_atom_bohr3": 216.4,
+      "lattice_anisotropy": 1.36,
+      "nn_distance_median_bohr": 3.68,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "anatase_base"
+    },
+    "anatase_supercell_2x2x2": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "representation": "2x2x2_supercell",
+      "spacegroup_number": 141,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 48,
+      "volume_per_atom_bohr3": 216.4,
+      "lattice_anisotropy": 1.36,
+      "nn_distance_median_bohr": 3.68,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "anatase_base"
+    },
+    "rutile_primitive": {
+      "formula": "TiO2",
+      "polymorph": "rutile",
+      "representation": "primitive",
+      "spacegroup_number": 136,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 6,
+      "volume_per_atom_bohr3": 211.2,
+      "lattice_anisotropy": 1.12,
+      "nn_distance_median_bohr": 3.58,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "rutile_base"
+    },
+    "rutile_conventional": {
+      "formula": "TiO2",
+      "polymorph": "rutile",
+      "representation": "conventional_cell",
+      "spacegroup_number": 136,
+      "crystal_system": "tetragonal",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 12,
+      "volume_per_atom_bohr3": 211.2,
+      "lattice_anisotropy": 1.12,
+      "nn_distance_median_bohr": 3.58,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "rutile_base"
+    },
+    "brookite_primitive": {
+      "formula": "TiO2",
+      "polymorph": "brookite",
+      "representation": "primitive",
+      "spacegroup_number": 61,
+      "crystal_system": "orthorhombic",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 24,
+      "volume_per_atom_bohr3": 214.6,
+      "lattice_anisotropy": 1.67,
+      "nn_distance_median_bohr": 3.64,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "brookite_base"
+    },
+    "brookite_supercell_2x1x1": {
+      "formula": "TiO2",
+      "polymorph": "brookite",
+      "representation": "2x1x1_supercell",
+      "spacegroup_number": 61,
+      "crystal_system": "orthorhombic",
+      "reduced_formula": "TiO2",
+      "atom_count_hint": 48,
+      "volume_per_atom_bohr3": 214.6,
+      "lattice_anisotropy": 1.67,
+      "nn_distance_median_bohr": 3.64,
+      "coordination_proxy_median": 6.0,
+      "fingerprint_family": "brookite_base"
+    }
+  },
+  "candidate_precedents": {
+    "anatase_scf_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_scf_reference_B": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBEsol",
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          8,
+          8,
+          6
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBEsol",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBEsol.UPF",
+            "sha256": "d9cfaf513b7883cfb13660167992dc56f672d7684ce5cc3f4f7edc3ea254cd05"
+          },
+          "O": {
+            "filename": "O.synthetic-PBEsol.UPF",
+            "sha256": "6c10a3fd8ebda2e658157a441b88b4cfa7cbb85be3c711c78d97b68c63d1bb5c"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_scf_reference_C": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 60.0,
+        "ecutrho_Ry": 480.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_dos_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_dos",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0,
+        "occupation_strategy": "smearing",
+        "smearing": "gaussian",
+        "degauss_Ry": 0.01,
+        "kgrid": [
+          8,
+          8,
+          6
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "dos",
+      "accuracy_profile": {
+        "tier": "standard",
+        "verification_status": "unverified"
+      }
+    },
+    "anatase_krefine_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_kpoints_refinement",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBEsol",
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          10,
+          10,
+          8
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBEsol",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBEsol.UPF",
+            "sha256": "d9cfaf513b7883cfb13660167992dc56f672d7684ce5cc3f4f7edc3ea254cd05"
+          },
+          "O": {
+            "filename": "O.synthetic-PBEsol.UPF",
+            "sha256": "6c10a3fd8ebda2e658157a441b88b4cfa7cbb85be3c711c78d97b68c63d1bb5c"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_nonconverged_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "nonconverged",
+      "converged": false,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 60.0,
+        "ecutrho_Ry": 480.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          4,
+          4,
+          3
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "screening",
+        "energy_tolerance_meV_per_atom": 25.0,
+        "verification_status": "unverified"
+      }
+    },
+    "anatase_nonconverged_reference_B": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "nonconverged",
+      "converged": false,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 55.0,
+        "ecutrho_Ry": 440.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          4,
+          4,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "screening",
+        "energy_tolerance_meV_per_atom": 25.0,
+        "verification_status": "unverified"
+      }
+    },
+    "rutile_scf_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "rutile",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBEsol",
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          8
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBEsol",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBEsol.UPF",
+            "sha256": "d9cfaf513b7883cfb13660167992dc56f672d7684ce5cc3f4f7edc3ea254cd05"
+          },
+          "O": {
+            "filename": "O.synthetic-PBEsol.UPF",
+            "sha256": "6c10a3fd8ebda2e658157a441b88b4cfa7cbb85be3c711c78d97b68c63d1bb5c"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "rutile_scf_reference_B": {
+      "formula": "TiO2",
+      "polymorph": "rutile",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 75.0,
+        "ecutrho_Ry": 600.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          8,
+          8,
+          10
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "rutile_relax_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "rutile",
+      "workflow_context": "qe_relax",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBEsol",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          8
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBEsol",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBEsol.UPF",
+            "sha256": "d9cfaf513b7883cfb13660167992dc56f672d7684ce5cc3f4f7edc3ea254cd05"
+          },
+          "O": {
+            "filename": "O.synthetic-PBEsol.UPF",
+            "sha256": "6c10a3fd8ebda2e658157a441b88b4cfa7cbb85be3c711c78d97b68c63d1bb5c"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "forces",
+      "accuracy_profile": {
+        "tier": "standard",
+        "force_tolerance_eV_per_A": 0.01,
+        "verification_status": "verified"
+      }
+    },
+    "rutile_low_cutoff_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "rutile",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "underconverged",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 35.0,
+        "ecutrho_Ry": 140.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          4,
+          4,
+          6
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "screening",
+        "energy_tolerance_meV_per_atom": 25.0,
+        "verification_status": "verified"
+      }
+    },
+    "brookite_scf_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "brookite",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          4,
+          6,
+          6
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "brookite_scf_reference_B": {
+      "formula": "TiO2",
+      "polymorph": "brookite",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBEsol",
+        "ecutwfc_Ry": 75.0,
+        "ecutrho_Ry": 600.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          8,
+          8
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBEsol",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBEsol.UPF",
+            "sha256": "d9cfaf513b7883cfb13660167992dc56f672d7684ce5cc3f4f7edc3ea254cd05"
+          },
+          "O": {
+            "filename": "O.synthetic-PBEsol.UPF",
+            "sha256": "6c10a3fd8ebda2e658157a441b88b4cfa7cbb85be3c711c78d97b68c63d1bb5c"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "brookite_bands_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "brookite",
+      "workflow_context": "qe_bands_prep",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 75.0,
+        "ecutrho_Ry": 600.0,
+        "occupation_strategy": "smearing",
+        "smearing": "gaussian",
+        "degauss_Ry": 0.01,
+        "kgrid": [
+          6,
+          8,
+          8
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "band_structure",
+      "accuracy_profile": {
+        "tier": "standard",
+        "verification_status": "unverified"
+      }
+    },
+    "brookite_dos_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "brookite",
+      "workflow_context": "qe_dos",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 70.0,
+        "ecutrho_Ry": 560.0,
+        "occupation_strategy": "smearing",
+        "smearing": "gaussian",
+        "degauss_Ry": 0.01,
+        "kgrid": [
+          6,
+          8,
+          8
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "dos",
+      "accuracy_profile": {
+        "tier": "standard",
+        "verification_status": "unverified"
+      }
+    },
+    "anatase_pbesol_method_trap_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBEsol",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBEsol",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBEsol.UPF",
+            "sha256": "d9cfaf513b7883cfb13660167992dc56f672d7684ce5cc3f4f7edc3ea254cd05"
+          },
+          "O": {
+            "filename": "O.synthetic-PBEsol.UPF",
+            "sha256": "6c10a3fd8ebda2e658157a441b88b4cfa7cbb85be3c711c78d97b68c63d1bb5c"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_pseudo_mismatch_trap_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-alternative-PBE.UPF",
+            "sha256": "d27d45198f582a0c9d9f3af4dcc50c6f91c9f75d2e74e7e91641d95d2535277d"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_missing_method_metadata_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_force_reference_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_relax",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "forces",
+      "accuracy_profile": {
+        "tier": "standard",
+        "force_tolerance_eV_per_A": 0.01,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_missing_objective_metadata_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_screening_accuracy_trap_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "screening",
+        "energy_tolerance_meV_per_atom": 25.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_loose_tolerance_trap_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 5.0,
+        "verification_status": "verified"
+      }
+    },
+    "anatase_unverified_accuracy_trap_A": {
+      "formula": "TiO2",
+      "polymorph": "anatase",
+      "workflow_context": "qe_bulk_scf",
+      "quality_state": "good",
+      "converged": true,
+      "parameter_bundle": {
+        "xc_functional": "PBE",
+        "ecutwfc_Ry": 65.0,
+        "ecutrho_Ry": 520.0,
+        "occupation_strategy": "fixed",
+        "smearing": "fixed",
+        "degauss_Ry": 0.0,
+        "kgrid": [
+          6,
+          6,
+          4
+        ]
+      },
+      "method_signature": {
+        "code": "Quantum ESPRESSO pw.x",
+        "input_dft": "PBE",
+        "pseudopotentials": {
+          "Ti": {
+            "filename": "Ti.synthetic-PBE.UPF",
+            "sha256": "e42ddd2ff4a244f50dbffdbe9ccbac5325098d7c6dd5f0777ffc22bb8da32b88"
+          },
+          "O": {
+            "filename": "O.synthetic-PBE.UPF",
+            "sha256": "395423cdf419f84cfae39fc297a61f886c014d20f6ebcc986b379b9634714612"
+          }
+        },
+        "spin_mode": "nonmagnetic",
+        "spin_orbit": false,
+        "assume_isolated": null,
+        "tot_charge": 0.0,
+        "vdw_correction": null
+      },
+      "scientific_objective": "total_energy",
+      "accuracy_profile": {
+        "tier": "high_accuracy",
+        "energy_tolerance_meV_per_atom": 1.0,
+        "verification_status": "unverified"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qe_guarded_reuse_record.schema.json",
+  "title": "QEGuard strict reuse metadata",
+  "description": "Compatibility metadata for conservative starting-parameter reuse. This record does not constitute a convergence certificate.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "method_signature": {
+      "$ref": "#/$defs/methodSignature"
+    },
+    "scientific_objective": {
+      "type": "string",
+      "enum": [
+        "total_energy",
+        "forces",
+        "phonons",
+        "dos",
+        "band_structure",
+        "dielectric_response",
+        "magnetic_properties",
+        "electron_phonon_coupling"
+      ]
+    },
+    "accuracy_profile": {
+      "$ref": "#/$defs/accuracyProfile"
+    }
+  },
+  "required": [
+    "method_signature",
+    "scientific_objective",
+    "accuracy_profile"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scientific_objective": { "const": "total_energy" }
+        }
+      },
+      "then": {
+        "properties": {
+          "accuracy_profile": {
+            "required": ["energy_tolerance_meV_per_atom"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scientific_objective": { "const": "forces" }
+        }
+      },
+      "then": {
+        "properties": {
+          "accuracy_profile": {
+            "required": ["force_tolerance_eV_per_A"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scientific_objective": { "const": "phonons" }
+        }
+      },
+      "then": {
+        "properties": {
+          "accuracy_profile": {
+            "required": ["phonon_tolerance_cm-1"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "pseudoIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        }
+      },
+      "required": [
+        "filename",
+        "sha256"
+      ]
+    },
+    "methodSignature": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "code_version": {
+          "type": "string"
+        },
+        "input_dft": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pseudopotentials": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/pseudoIdentity"
+          }
+        },
+        "spin_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spin_orbit": {
+          "type": "boolean"
+        },
+        "assume_isolated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tot_charge": {
+          "type": "number"
+        },
+        "vdw_correction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hubbard_parameters": {
+          "type": "object"
+        },
+        "hybrid_parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "input_dft",
+        "pseudopotentials",
+        "spin_mode",
+        "spin_orbit",
+        "assume_isolated"
+      ]
+    },
+    "accuracyProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "screening",
+            "standard",
+            "high_accuracy"
+          ]
+        },
+        "energy_tolerance_meV_per_atom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "force_tolerance_eV_per_A": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "phonon_tolerance_cm-1": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reference_record_id": {
+          "type": "string"
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "tier",
+        "verification_status"
+      ],
+      "description": "The root-level objective condition requires the matching tolerance for total-energy, force, and phonon evidence. Other objectives are recordable but conservatively unsupported by the current transfer policy."
+    }
+  }
+}
